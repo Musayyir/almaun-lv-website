@@ -1,14 +1,18 @@
 # Al-Maun Website — Launch Readiness Checklist
 
-*Prepared for the Al-Maun Neighborly Needs board. Tracks everything needed to replace the current almaunlv.org site with the new site.*
+*Prepared for the Al-Maun Neighborly Needs board. Tracks what is live on almaunlv.org and what is still open.*
 
 ---
 
 ## Where things stand
 
-The redesigned site is **production-ready** — 16 pages, real Al-Maun photos, real logo + favicon, working navigation, modals, forms **wired to a real backend**, analytics ready, and a committed automated test suite. What remains is the **last mile**: pasting a few account keys, hosting/DNS setup, and final real content from Al-Maun.
+The new site is live at https://www.almaunlv.org, served by GitHub Pages from the `main` branch of this repo (no build step; a push to `main` publishes). It has 16 pages, Al-Maun's real photos, logo and favicon, and an automated smoke-test suite in `test/`.
 
 **Pages:** Home · Our Story · Programs · NutriPass (Nutrition Passport) · Impact · Events & Prayer · Get Involved · Give · Contact · **Survey** · Youth Conference · In Memoriam · 404 · Privacy · Terms · Donor Policy.
+
+**Forms do not have a backend yet.** Every form (contact, volunteer, RSVP, workshop, survey, feedback) tells the visitor that nothing is sent from the site, then opens a pre-filled email to almaun@gmail.com in their own email app, with a copy-the-text option. Messages arrive only if the visitor sends that email. `site.js` can post to Web3Forms instead, but only after someone creates a Web3Forms account and pastes its access key (step 1 below).
+
+**There is no analytics.** The site loads no tracking scripts.
 
 ---
 
@@ -18,32 +22,25 @@ The redesigned site is **production-ready** — 16 pages, real Al-Maun photos, r
 - [x] Dropdown nav, working modals (program details, RSVP, volunteer, contact, workshop signup), image lightbox
 - [x] **Real program photos** (replaced the AI-generated ones with authentic Al-Maun photos)
 - [x] **Survey page** built (email-capture "coming soon", matching their live page) + linked in footer
-- [x] **Forms wired to Web3Forms** — contact, volunteer, RSVP, workshop, survey all deliver once the key is set (see step 1); graceful fallback until then
-- [x] **Analytics ready** — GA4 loader built into `site.js` (set one ID to enable); SEO meta/OG/Twitter/canonical on every page; `sitemap.xml` + `robots.txt`
-- [x] **Automated smoke-test suite** (`test/`) — load errors, mobile+desktop overflow, broken links, SEO basics, mobile menu, modals
-- [x] Home promoted to site root (`index.html`); design-directions picker preserved at `directions.html`
-- [x] Fact-checked vs live site. ZIP is **89106** (live site's "89121" is a typo)
+- [x] Forms hand off to a pre-filled email (see above)
+- [x] SEO meta/OG/Twitter/canonical on every page; `sitemap.xml`; `robots.txt` allows indexing
+- [x] **Automated smoke-test suite** (`test/`): load errors, mobile+desktop overflow, broken links, SEO basics, mobile menu, modals
+- [x] Fact-checked vs the old site. ZIP is **89106** (the old site's "89121" was a typo)
+- [x] **Donations** stay on Squarespace; Give buttons point at `https://donate.almaunlv.org/donate-almaun` (subdomain connected and set as the Squarespace site's primary domain, www prefix off, 16 Oct 2026). Old pages on the Squarespace site disabled; the donate page is its homepage.
+- [x] Hosting on GitHub Pages with the `www.almaunlv.org` custom domain (`CNAME`); old Squarespace addresses reach the new pages through small redirect pages (`home.html`, `cart.html`, `level-1.html` …)
 
-## 🔌 Last mile — human-gated (see LAUNCH steps below for how)
-- [ ] **Web3Forms key** → paste into `site.js` so forms deliver (step 1)
-- [ ] **GA4 Measurement ID** → paste into `site.js`; add Search Console (step 2)
-- [x] **Donations** — stay on Squarespace; Give buttons point at `https://donate.almaunlv.org/donate-almaun` (subdomain connected and set as the Squarespace site's primary domain, www prefix off, 16 Oct 2026). Old pages on the Squarespace site disabled; donate page is its homepage.
-- [ ] **Hosting + DNS** — deploy to Cloudflare Pages, point the domain (steps 4–5)
-- [ ] **Remove noindex** at go-live so Google can index (step 6)
+## Still open
+- [ ] **Web3Forms key** so forms send directly (step 1). Until then the email hand-off stays.
+- [ ] Search Console: submit `https://www.almaunlv.org/sitemap.xml`
 - [ ] *(Optional, later)* Lightweight CMS (Decap/Sveltia) so staff self-edit events/text
-- [ ] *(Optional, later)* Switch to fee-free donations — a separate step, not needed to launch
+- [ ] *(Optional, later)* Switch to fee-free donations, a separate step
 
-## 🚀 LAUNCH steps (the human-gated last mile)
+## Steps
 
 | # | Step | Who | ~Time |
 |---|------|-----|-------|
-| 1 | **web3forms.com** → get key (use almaun@gmail.com) → paste into `site.js` `WEB3FORMS_KEY` → verify a test submission arrives | You | 10 min |
-| 2 | **GA4** property → paste Measurement ID into `site.js` `GA4_ID`; add Search Console + submit sitemap | You | 15 min |
-| 3 | Point Give buttons at the Squarespace donate page (keep it on a `donate.` subdomain); verify checkout works | You | 15 min |
-| 4 | **Cloudflare Pages** → connect the repo (branch `main`, no build) → confirm the `*.pages.dev` preview | You | 20 min |
-| 5 | **DNS cutover** in Squarespace → point almaunlv.org at Cloudflare; keep the donate subdomain on Squarespace (up to 24–48h propagation, reversible) | Domain owner | 15 min |
-| 6 | Delete `robots.txt` `Disallow: /` (remove noindex) so Google indexes | You | 5 min |
-| 7 | **Verify:** `BASE=https://www.almaunlv.org npm test`, one real test donation, one of each form, phone spot-check | You | 15 min |
+| 1 | **web3forms.com**: create an account with almaun@gmail.com, copy the access key, paste it into `assets/site.js` `WEB3FORMS_KEY`, push to `main`, then send one test from each form and confirm it arrives | Al-Maun + us | 15 min |
+| 2 | **Verify after any change:** `BASE=https://www.almaunlv.org node test/smoke.mjs` (run `npm install` in `test/` once), plus a phone spot-check | Us | 10 min |
 
 ## 📄 Final real content from Al-Maun
 - [ ] High-resolution **photo originals** + more variety
@@ -53,7 +50,7 @@ The redesigned site is **production-ready** — 16 pages, real Al-Maun photos, r
 - [ ] Real **event dates** + **Youth Conference** details
 - [ ] Legal counsel review of Privacy / Terms / Donor Policy
 
-## ⚖️ Old URL → new page (redirect map — set these up on the new host)
+## ⚖️ Old URL → new page (redirect map; on GitHub Pages these are redirect stub pages)
 | Old (Squarespace) | New |
 |---|---|
 | `/home` | `/` |
@@ -67,9 +64,6 @@ The redesigned site is **production-ready** — 16 pages, real Al-Maun photos, r
 | `/survey` | `/survey.html` |
 | `/cart` | `/give.html` |
 
-## 🧹 Known follow-up (not blocking launch)
+## 🧹 Known follow-up
 - **Home-page CSS consolidation:** `index.html` carries its own inline copy of the base styles instead of linking `assets/bp.css`. It renders correctly, but shared-component changes must be mirrored into it by hand. The smoke suite now catches any resulting drift. Consolidating it is a clean post-launch task (deferred to avoid changing the approved home page mid-review).
 
----
-
-*Rough effort for the last mile: ~10–15 focused hours over a couple of days, most of it waiting on DNS propagation and the account setups above — not active work.*
