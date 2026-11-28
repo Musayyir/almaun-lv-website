@@ -13,10 +13,6 @@
         email app instead (see "FORM → SUCCESS MODAL" below). One key powers every form. ── */
   var WEB3FORMS_KEY = 'REPLACE_WITH_WEB3FORMS_KEY';
 
-  /* ── Google Analytics 4: paste your Measurement ID (G-XXXXXXXXXX) to enable site-wide
-        analytics. Stays completely inert until a real ID is set. ── */
-  var GA4_ID = 'G-XXXXXXXXXX';
-
   /* ── Donations: where every "Donate" button sends people. Donations stay on Squarespace for now.
         BEFORE LAUNCH change this to an address that still reaches the Squarespace donate form once
         almaunlv.org points at the new site (e.g. a donate. subdomain or the *.squarespace.com address).
@@ -29,16 +25,6 @@
 
   var doc = document;
 
-  /* Load GA4 once configured (single place, every page — no per-page snippet). */
-  if (GA4_ID && GA4_ID.indexOf('G-XXX') !== 0) {
-    var _ga = doc.createElement('script'); _ga.async = true;
-    _ga.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA4_ID;
-    doc.head.appendChild(_ga);
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function () { window.dataLayer.push(arguments); };
-    window.gtag('js', new Date());
-    window.gtag('config', GA4_ID);
-  }
   var mqReduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
   function reduced() { return !!(mqReduce && mqReduce.matches); }
 
